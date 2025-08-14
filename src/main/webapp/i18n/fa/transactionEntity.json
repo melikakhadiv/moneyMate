@@ -1,0 +1,29 @@
+{
+  "moneyMateApp": {
+    "transactionEntity": {
+      "home": {
+        "title": "Transaction Entities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Transaction Entity",
+        "createOrEditLabel": "Create or edit a Transaction Entity",
+        "notFound": "No Transaction Entities found"
+      },
+      "created": "A new Transaction Entity is created with identifier {{ param }}",
+      "updated": "A Transaction Entity is updated with identifier {{ param }}",
+      "deleted": "A Transaction Entity is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Transaction Entity {{ id }}?"
+      },
+      "detail": {
+        "title": "Transaction Entity"
+      },
+      "id": "ID",
+      "amount": "Amount",
+      "date": "Date",
+      "description": "Description",
+      "type": "Type",
+      "account": "Account",
+      "category": "Category"
+    }
+  }
+}

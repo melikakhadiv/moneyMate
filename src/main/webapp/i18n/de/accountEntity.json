@@ -1,0 +1,26 @@
+{
+  "moneyMateApp": {
+    "accountEntity": {
+      "home": {
+        "title": "Account Entities",
+        "refreshListLabel": "Liste aktualisieren",
+        "createLabel": "Account Entity erstellen",
+        "createOrEditLabel": "Account Entity erstellen oder bearbeiten",
+        "notFound": "Keine Account Entities gefunden"
+      },
+      "created": "Account Entity erstellt mit ID {{ param }}",
+      "updated": "Account Entity aktualisiert mit ID {{ param }}",
+      "deleted": "Account Entity gelöscht mit ID {{ param }}",
+      "delete": {
+        "question": "Soll Account Entity {{ id }} wirklich dauerhaft gelöscht werden?"
+      },
+      "detail": {
+        "title": "Account Entity"
+      },
+      "id": "ID",
+      "name": "Name",
+      "type": "Type",
+      "balance": "Balance"
+    }
+  }
+}

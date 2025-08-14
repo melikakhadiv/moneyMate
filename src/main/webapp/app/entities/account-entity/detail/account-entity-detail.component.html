@@ -1,0 +1,44 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (accountEntity(); as accountEntityRef) {
+      <div>
+        <h2 data-cy="accountEntityDetailsHeading"><span jhiTranslate="moneyMateApp.accountEntity.detail.title">Account Entity</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ accountEntityRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.accountEntity.name">Name</span></dt>
+          <dd>
+            <span>{{ accountEntityRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.accountEntity.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'moneyMateApp.AccountType.' + (accountEntityRef.type ?? 'null')">{{
+              { null: '', BANK: 'BANK', CASH: 'CASH', WALLET: 'WALLET' }[accountEntityRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.accountEntity.balance">Balance</span></dt>
+          <dd>
+            <span>{{ accountEntityRef.balance }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/account-entity', accountEntityRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

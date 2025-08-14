@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (categoryEntity(); as categoryEntityRef) {
+      <div>
+        <h2 data-cy="categoryEntityDetailsHeading"><span jhiTranslate="moneyMateApp.categoryEntity.detail.title">Category Entity</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ categoryEntityRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.categoryEntity.name">Name</span></dt>
+          <dd>
+            <span>{{ categoryEntityRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.categoryEntity.transactionType">Transaction Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'moneyMateApp.TransactionType.' + (categoryEntityRef.transactionType ?? 'null')">{{
+              { null: '', INCOME: 'INCOME', EXPENSE: 'EXPENSE' }[categoryEntityRef.transactionType ?? 'null']
+            }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/category-entity', categoryEntityRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

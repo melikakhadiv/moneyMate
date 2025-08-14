@@ -46,6 +46,9 @@ public class CacheConfiguration {
             createCache(cm, com.mycompany.myapp.domain.User.class.getName());
             createCache(cm, com.mycompany.myapp.domain.Authority.class.getName());
             createCache(cm, com.mycompany.myapp.domain.User.class.getName() + ".authorities");
+            createCache(cm, com.mycompany.myapp.domain.AccountEntity.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.CategoryEntity.class.getName());
+            createCache(cm, com.mycompany.myapp.domain.TransactionEntity.class.getName());
             // jhipster-needle-caffeine-add-entry
         };
     }

@@ -1,0 +1,44 @@
+enum AccountType {
+  BANK,
+  CASH,
+  WALLET
+}
+
+enum TransactionType {
+  INCOME,
+  EXPENSE
+}
+
+entity AccountEntity {
+  name String required,
+  type AccountType required,
+  balance BigDecimal required
+}
+
+entity CategoryEntity {
+  name String required,
+  transactionType TransactionType required
+}
+
+entity TransactionEntity {
+  amount BigDecimal required,
+  date Instant required,
+  description String,
+  type TransactionType required
+}
+
+relationship ManyToOne {
+  TransactionEntity{account(name)} to AccountEntity,
+  TransactionEntity{category(name)} to CategoryEntity
+}
+
+paginate  *  with pagination
+
+
+dto * with mapstruct
+
+
+service * with serviceImpl
+
+
+filter all

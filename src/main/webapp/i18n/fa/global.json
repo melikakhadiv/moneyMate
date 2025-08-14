@@ -8,7 +8,9 @@
       "entities": {
         "main": "ماهیت ها",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
-        "adminAuthority": "Authority"
+        "accountEntity": "Account Entity",
+        "categoryEntity": "Category Entity",
+        "transactionEntity": "Transaction Entity"
       },
       "account": {
         "main": "حساب",

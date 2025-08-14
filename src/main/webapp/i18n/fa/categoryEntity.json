@@ -1,0 +1,25 @@
+{
+  "moneyMateApp": {
+    "categoryEntity": {
+      "home": {
+        "title": "Category Entities",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Category Entity",
+        "createOrEditLabel": "Create or edit a Category Entity",
+        "notFound": "No Category Entities found"
+      },
+      "created": "A new Category Entity is created with identifier {{ param }}",
+      "updated": "A Category Entity is updated with identifier {{ param }}",
+      "deleted": "A Category Entity is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Category Entity {{ id }}?"
+      },
+      "detail": {
+        "title": "Category Entity"
+      },
+      "id": "ID",
+      "name": "Name",
+      "transactionType": "Transaction Type"
+    }
+  }
+}

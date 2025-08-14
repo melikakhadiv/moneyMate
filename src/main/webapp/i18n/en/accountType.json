@@ -1,0 +1,10 @@
+{
+  "moneyMateApp": {
+    "AccountType": {
+      "null": "",
+      "BANK": "BANK",
+      "CASH": "CASH",
+      "WALLET": "WALLET"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (transactionEntity(); as transactionEntityRef) {
+      <div>
+        <h2 data-cy="transactionEntityDetailsHeading">
+          <span jhiTranslate="moneyMateApp.transactionEntity.detail.title">Transaction Entity</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ transactionEntityRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.amount">Amount</span></dt>
+          <dd>
+            <span>{{ transactionEntityRef.amount }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.date">Date</span></dt>
+          <dd>
+            <span>{{ transactionEntityRef.date | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.description">Description</span></dt>
+          <dd>
+            <span>{{ transactionEntityRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'moneyMateApp.TransactionType.' + (transactionEntityRef.type ?? 'null')">{{
+              { null: '', INCOME: 'INCOME', EXPENSE: 'EXPENSE' }[transactionEntityRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.account">Account</span></dt>
+          <dd>
+            @if (transactionEntity()!.account) {
+              <div>
+                <a [routerLink]="['/account-entity', transactionEntity()!.account?.id, 'view']">{{ transactionEntityRef.account?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="moneyMateApp.transactionEntity.category">Category</span></dt>
+          <dd>
+            @if (transactionEntity()!.category) {
+              <div>
+                <a [routerLink]="['/category-entity', transactionEntity()!.category?.id, 'view']">{{
+                  transactionEntityRef.category?.name
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/transaction-entity', transactionEntityRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

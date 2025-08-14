@@ -12,7 +12,11 @@
     <property name="timeType" value="time" dbms="oracle"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250801123732_added_entity_AccountEntity.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250801123733_added_entity_CategoryEntity.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250801123734_added_entity_TransactionEntity.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250801123734_added_entity_constraints_TransactionEntity.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>
